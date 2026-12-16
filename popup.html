@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SEO Meta One Click</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon-32.png" alt="" width="20" height="20">
+      <span>SEO Meta One Click</span>
+    </div>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings" aria-expanded="false" title="Settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+    </button>
+  </header>
+
+  <section id="settings" class="settings" hidden>
+    <label for="psiKey">PageSpeed Insights API key <span class="muted">(optional)</span></label>
+    <div class="row">
+      <input id="psiKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      <button id="saveKey" class="btn" type="button">Save</button>
+    </div>
+    <p class="muted small">Stored only in this browser (chrome.storage.local). Without a key the public PSI quota is used.</p>
+  </section>
+
+  <p id="url" class="url" title=""></p>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="headings">Headings</button>
+    <button role="tab" aria-selected="false" data-tab="social">Social</button>
+    <button role="tab" aria-selected="false" data-tab="schema">Schema</button>
+    <button role="tab" aria-selected="false" data-tab="images">Images</button>
+    <button role="tab" aria-selected="false" data-tab="links">Links</button>
+  </nav>
+
+  <main id="panels">
+    <p class="muted pad">Reading the page…</p>
+  </main>
+
+  <section class="actions">
+    <button id="psiOpen" class="btn" type="button">Open in PageSpeed Insights</button>
+    <button id="psiRun" class="btn" type="button">Run PSI here</button>
+    <button id="copy" class="btn btn-primary" type="button">Copy results</button>
+  </section>
+  <div id="psiResult" class="psi" hidden></div>
+
+  <footer class="foot">
+    <a id="madeBy" href="https://www.furia.fi/en/?utm_source=chrome-extension&amp;utm_medium=referral&amp;utm_campaign=seo-meta-one-click" target="_blank" rel="noopener">Made by Furia</a>
+    <span class="muted">· SEO &amp; websites</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
